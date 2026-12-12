@@ -51,3 +51,7 @@ htmlcov/
 # Temporary files
 *.tmp
 *.bak
+
+# Build & log exclusions
+dist/
+*.log
