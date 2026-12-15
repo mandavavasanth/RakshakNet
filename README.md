@@ -2,13 +2,19 @@
 
 ![Hardware](https://img.shields.io/badge/Hardware-Arduino_UNO_%7C_Mega_2560-00979D?style=flat-square&logo=arduino&logoColor=white)
 ![RF](https://img.shields.io/badge/RF-LoRa_SX1278_433MHz-orange?style=flat-square)
-![GNSS](https://img.shields.io/badge/GNSS-u--blox_NEO--M8N-blue?style=flat-square)
+![GPS](https://img.shields.io/badge/GPS-NEO--M8N-blue?style=flat-square)
 ![Backend](https://img.shields.io/badge/Backend-FastAPI_%7C_WebSockets-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-React_19_%7C_Leaflet-61DAFB?style=flat-square&logo=react&logoColor=black)
 
-**RakshakNet** is an infrastructure-independent emergency distress communication and command platform built for disaster zones where cellular and internet networks fail. Field nodes acquire live GNSS coordinates via a **u-blox NEO-M8N** receiver and transmit validated distress packets over **433 MHz LoRa (SX1278)** to a dual-SPI **Arduino Mega 2560** gateway with an onboard **ST7735 TFT** display. A Python serial bridge streams incoming alerts into a **FastAPI + WebSocket** backend and a live **React + Leaflet** rescue coordination dashboard.
+**RakshakNet** is an infrastructure-independent emergency distress communication and command platform built for disaster zones where cellular and internet networks fail. Field nodes acquire live GPS coordinates via a ** NEO-M8N** receiver and transmit validated distress packets over **433 MHz LoRa (SX1278)** to a dual-SPI **Arduino Mega 2560** gateway with an onboard **ST7735 TFT** display. A Python serial bridge streams incoming alerts into a **FastAPI + WebSocket** backend and a live **React + Leaflet** rescue coordination dashboard.
 
 ---
+
+## Live Hardware-to-Dashboard Demo (1 Min)
+
+[![Watch RakshakNet Live Demo](https://img.youtube.com/vi/oEmnjpMjvpI/hqdefault.jpg)](http://www.youtube.com/watch?v=oEmnjpMjvpI)
+
+> Click the thumbnail above to watch the 60-second end-to-end demonstration of the Arduino UNO transmitter, 433 MHz LoRa link, Mega 2560 gateway, and live dispatch dashboard.
 
 ## System Architecture
 
@@ -16,7 +22,7 @@
 flowchart LR
     subgraph TX["Field Transmitter Node (Arduino UNO)"]
         BTN["4x Alert Triggers<br/>SOS / MEDICAL / FOOD / WATER"]
-        GPS["u-blox NEO-M8N GPS<br/>UART 9600 baud"]
+        GPS[" NEO-M8N GPS<br/>UART 9600 baud"]
         UNO["ATmega328P MCU<br/>GPS-Lock Guard + LEDs"]
         LORA_TX["LoRa SX1278<br/>433 MHz SPI"]
         BTN --> UNO
@@ -64,7 +70,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **Microcontroller** | Arduino UNO R3 (`ATmega328P`) | Arduino Mega 2560 (`ATmega2560`) |
 | **RF Transceiver** | Semtech SX1278 (`433 MHz`, SPI) | Semtech SX1278 (`433 MHz`, SPI) |
-| **GNSS / Display** | u-blox NEO-M8N GPS (SoftwareSerial `9600`) | 1.8" ST7735 TFT LCD (`128×160`, Shared SPI) |
+| **GNSS / Display** | NEO-M8N GPS (SoftwareSerial `9600`) | 1.8" ST7735 TFT LCD (`128×160`, Shared SPI) |
 | **Local UI** | 4× Active-LOW Push Buttons + 4× Status LEDs | Color-coded Alert Screen + Live `RSSI`/`SNR` |
 | **Packet Format (OTA)** | `<TYPE>,<LAT>,<LON>` | Validated → `ALERT,<TYPE>,<LAT>,<LON>,<RSSI>,<SNR>` |
 | **Detailed Docs** | [Firmware Protocol](firmware/README.md) · [Pinouts](hardware/pinouts.md) | [BOM & Power Budget](hardware/bom.md) |
@@ -150,9 +156,9 @@ python test_sender.py
 * **Ultra-Low-Power Field Node:** Migrating the transmitter to deep-sleep interrupt wake-up with MOSFET-gated GPS power to extend battery life from ~24 hours to multi-day autonomy.
 * **Security Hardening:** Separating IoT gateway ingestion keys from dashboard operator authentication (JWT) and enforcing API rate limiting.
 
----
 
 ## Author
 
 **Vasanth Mandava** — B.Tech Electronics & Communication Engineering  
 [GitHub](https://github.com/mandavavasanth)
+

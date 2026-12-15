@@ -14,7 +14,7 @@
 | RST | D9 | Reset (`LORA_RST`) |
 | DIO0 | D2 | IRQ / RX-TX Done (`LORA_DIO0`) |
 
-### u-blox NEO-M8N GPS (SoftwareSerial — 9600 baud)
+### NEO-M8N GPS (SoftwareSerial — 9600 baud)
 | NEO-M8N Pin | Arduino UNO Pin | Function |
 | :--- | :--- | :--- |
 | VCC | 5V / 3.3V | Power (match breakout regulator) |
