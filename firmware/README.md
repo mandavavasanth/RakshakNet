@@ -6,7 +6,7 @@ Off-grid LoRa (433 MHz) transmitter and receiver firmware for emergency distress
 
 | Node | Target Board | Key Peripherals | Serial Baud |
 | :--- | :--- | :--- | :--- |
-| **Field Transmitter** (`transmitter_uno/`) | Arduino UNO | SX1278 LoRa (433 MHz), u-blox NEO-M8N GPS, 4x Emergency Push Buttons, 4x Status LEDs | `9600` |
+| **Field Transmitter** (`transmitter_uno/`) | Arduino UNO | SX1278 LoRa (433 MHz),  NEO-M8N GPS, 4x Emergency Push Buttons, 4x Status LEDs | `9600` |
 | **Gateway Receiver** (`receiver_mega/`) | Arduino Mega 2560 | SX1278 LoRa (433 MHz), 1.8" ST7735 TFT Display (`160x128`), USB Serial Bridge | `9600` |
 
 ## Required Arduino Libraries
